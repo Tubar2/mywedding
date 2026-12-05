@@ -51,8 +51,36 @@
   color: var(--color-gold);
 }
 
-.home__hero-content .countdown {
-  margin-top: 2.25rem;
+.home__casamos {
+  margin-top: 0.25rem;
+  font-family: var(--font-script);
+  font-size: 2.2rem;
+  color: var(--color-gold);
+}
+
+.home__agradecimento {
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--color-text-soft);
+}
+
+.home__cta {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.7rem 1.8rem;
+  border: 1px solid var(--color-gold);
+  border-radius: 999px;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.home__cta:hover {
+  background-color: var(--color-gold);
+  color: #fff;
 }
 
 .home__flowers {
@@ -89,5 +117,13 @@
 
   .home__local {
     font-size: 1.1rem;
+  }
+
+  .home__casamos {
+    font-size: 3rem;
+  }
+
+  .home__agradecimento {
+    font-size: 1.3rem;
   }
 }

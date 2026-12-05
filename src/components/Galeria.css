@@ -1,0 +1,48 @@
+/*
+ * Linhas justificadas só com flexbox: cada item cresce na proporção da
+ * própria foto (--r = largura/altura), então todas as fotos de uma linha
+ * ficam com a mesma altura. O ::after "come" o espaço da última linha
+ * para ela não esticar.
+ */
+.galeria {
+  --altura-linha: 9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.galeria::after {
+  content: '';
+  flex-grow: 999999;
+}
+
+.galeria__item {
+  flex-grow: var(--r);
+  flex-basis: calc(var(--r) * var(--altura-linha));
+  aspect-ratio: var(--r);
+  padding: 0;
+  border: none;
+  border-radius: 0.3rem;
+  overflow: hidden;
+  background: var(--color-cream-dark);
+  cursor: zoom-in;
+}
+
+.galeria__foto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.galeria__item:hover .galeria__foto {
+  transform: scale(1.04);
+}
+
+@media (min-width: 720px) {
+  .galeria {
+    --altura-linha: 15rem;
+    gap: 0.6rem;
+  }
+}

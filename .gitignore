@@ -31,3 +31,6 @@ supabase/familias-seed.sql
 # Fotos originais em alta resolução (864MB) — só as versões comprimidas em
 # src/assets/images/fotos/ vão para o repositório
 iCasei/fotos/
+
+# Álbum do casamento (zip original de ~28GB e fotos extraídas)
+iCasei/casamento/

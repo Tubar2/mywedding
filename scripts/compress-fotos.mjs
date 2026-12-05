@@ -1,9 +1,10 @@
 import sharp from 'sharp'
-import { readdirSync, statSync, unlinkSync } from 'fs'
+import { readdirSync, statSync, unlinkSync, writeFileSync } from 'fs'
 import { join, extname, basename } from 'path'
 
 const ORIGEM = new URL('../iCasei/fotos/', import.meta.url).pathname
 const DESTINO = new URL('../src/assets/images/fotos/', import.meta.url).pathname
+const MANIFESTO = new URL('../src/data/fotos-prewedding.json', import.meta.url).pathname
 
 const EXTENSOES_VALIDAS = ['.jpg', '.jpeg', '.png', '.heic', '.webp']
 
@@ -52,7 +53,29 @@ function removerOrfaos(basesValidas) {
   }
 }
 
+// Lista as fotos (na ordem) com largura/altura de cada uma, para a galeria
+// montar as linhas sem a página "pular" enquanto as imagens carregam.
+async function gerarManifesto() {
+  const thumbs = readdirSync(DESTINO)
+    .filter((nome) => nome.endsWith('-thumb.webp'))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+
+  const fotos = []
+  for (const nome of thumbs) {
+    const { width, height } = await sharp(join(DESTINO, nome)).metadata()
+    fotos.push({ base: nome.replace('-thumb.webp', ''), width, height })
+  }
+
+  writeFileSync(MANIFESTO, JSON.stringify(fotos, null, 2) + '\n')
+  console.log(`Manifesto com ${fotos.length} fotos salvo em ${MANIFESTO}`)
+}
+
 async function main() {
+  if (process.argv.includes('--so-manifesto')) {
+    await gerarManifesto()
+    return
+  }
+
   const origens = listarOrigens()
 
   if (origens.length === 0) {
@@ -78,6 +101,8 @@ async function main() {
 
   console.log(`\n${origens.length} fotos processadas, ${gerados.length} arquivos gerados.`)
   console.log(`Tamanho total: ${(totalBytes / 1024 / 1024).toFixed(2)} MB`)
+
+  await gerarManifesto()
 }
 
 main()
